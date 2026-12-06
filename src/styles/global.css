@@ -869,3 +869,207 @@ html.dark {
   font-weight: 500;
   color: var(--quiet);
 }
+
+/* ----- /paragon: an IRC transcript set as a document, not a screenshot -----
+   Three hanging columns (time | nick | line) so the messages share one left
+   edge; the quoted line carries the epigraph's maroon italic. */
+.post-content .irc {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0.55rem 0 1.8rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.post-content .irc > div {
+  display: grid;
+  grid-template-columns: 3.1rem 5.6rem 1fr;
+  column-gap: 0.8rem;
+  align-items: baseline;
+}
+.post-content .irc time {
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85em;
+}
+.post-content .irc b {
+  font-weight: 700;
+  text-align: end;
+  color: var(--quiet);
+}
+.post-content .irc b.n1 { color: var(--accent-2); }
+.post-content .irc b.n2 { color: var(--lc-bronze); }
+html.dark .post-content .irc b.n2 { color: var(--lc-gold); }
+.post-content .irc span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: none;
+}
+.post-content .irc__mark span {
+  color: var(--em);
+  font-style: italic;
+}
+.post-content .irc__bot span,
+.post-content .irc__bot b { color: var(--quiet); font-weight: 400; }
+.post-content .irc__bot span { font-size: 0.9em; }
+
+.post-content .sources {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+.post-content .backlink { font-size: 0.9rem; margin-top: 1.4rem; }
+
+@media (max-width: 520px) {
+  .post-content .irc > div { grid-template-columns: 2.8rem 1fr; }
+  .post-content .irc b { text-align: start; }
+  .post-content .irc span { grid-column: 2; }
+}
+
+/* channel header: the name, then the network in a quieter voice */
+.post-content .irc-head {
+  margin: 0 0 0.9rem;
+  font-size: 1.05rem;
+}
+.post-content .irc-head b { color: var(--ink); }
+.post-content .irc-head span { color: var(--quiet); }
+/* client system line (irssi's "Day changed") */
+.post-content .irc__sys b,
+.post-content .irc__sys span { color: var(--quiet); font-weight: 400; font-size: 0.9em; }
+.post-content .irc__sys { margin-bottom: 0.25rem; }
+
+/* the line itself: someone took a highlighter to the printout.
+   Rough-edged marker stroke, ink pooled at both ends, swept on once. */
+.post-content .irc__mark span { color: var(--ink); font-style: normal; }
+.post-content .irc__mark {
+  /* a chisel-tip mild highlighter (Mildliner-ish): pastel, translucent ink;
+     clean slanted ends, ink pooling along both edges and where the pen
+     starts and lifts, faint streaks running with the stroke */
+  --ink-hl: 236 217 138;            /* mild yellow */
+  --a: 0.5;
+  position: relative;
+  isolation: isolate;
+}
+.post-content .irc__mark::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.1em -0.35em -0.12em -0.5em;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='40' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.3' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.62  0 0 0 0 0.5  0 0 0 0 0.12  0 0 0 1.1 -0.5'/%3E%3C/filter%3E%3Crect width='600' height='40' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat,
+    linear-gradient(180deg,
+      rgb(var(--ink-hl) / calc(var(--a) + 0.16)) 0,
+      rgb(var(--ink-hl) / var(--a)) 11%,
+      rgb(var(--ink-hl) / calc(var(--a) - 0.06)) 50%,
+      rgb(var(--ink-hl) / var(--a)) 88%,
+      rgb(var(--ink-hl) / calc(var(--a) + 0.18)) 100%),
+    linear-gradient(90deg,
+      rgb(var(--ink-hl) / 0.32) 0, transparent 0.9em,
+      transparent calc(100% - 1.3em), rgb(var(--ink-hl) / 0.42) calc(100% - 0.25em), transparent 100%);
+  mix-blend-mode: multiply;
+  /* chisel tip held at an angle: both ends cut on the same slant */
+  clip-path: polygon(0.55em 0, 100% 0.04em, calc(100% - 0.5em) 100%, 0 calc(100% - 0.06em));
+  transform: rotate(-0.12deg);
+  /* reveal edge is the nib itself: slanted like the cut ends, a hair feathered */
+  -webkit-mask: linear-gradient(98deg, #000 47%, transparent 49.5%) 100% 0 / 230% 100% no-repeat;
+          mask: linear-gradient(98deg, #000 47%, transparent 49.5%) 100% 0 / 230% 100% no-repeat;
+  /* wet ink reads deeper and glossier, then dries back to its pastel */
+  filter: saturate(1.5) brightness(0.9);
+  animation:
+    hl-stroke 0.62s cubic-bezier(.6, .04, .3, 1) 0.35s forwards,
+    hl-dry 1.6s ease-out 0.75s forwards;
+}
+html.dark .post-content .irc__mark { --a: 0.5; }
+html.dark .post-content .irc__mark::before { mix-blend-mode: normal; opacity: 0.3; }
+@keyframes hl-stroke { to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@keyframes hl-dry { to { filter: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .post-content .irc__mark::before { animation: none; -webkit-mask: none; mask: none; filter: none; }
+}
+
+/* posthoc glitter: the washi cats, redone in glitter gel and stuck on
+   after the highlighting, at their own slightly careless angle */
+.post-content .irc__mark::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.04em -0.2em -0.02em 0.4em;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.9' numOctaves='1' seed='19' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 0.98  0 0 0 0 0.9  0 0 0 13 -5.4'/%3E%3C/filter%3E%3Crect width='160' height='40' filter='url(%23w)'/%3E%3C/svg%3E") 0 0 / 160px 40px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.6' numOctaves='1' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.62  0 0 0 0 0.45  0 0 0 0 0.16  0 0 0 11 -4.6'/%3E%3C/filter%3E%3Crect width='160' height='40' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 160px 40px,
+    color-mix(in srgb, var(--lc-gold) 55%, transparent);
+  /* one run of cats, set down after the text; the motif's own alpha is
+     faint, so the layer is stacked to read as solid glitter gel */
+  -webkit-mask: var(--tape-cats) 24.5em 50% / auto 100% no-repeat,
+                var(--tape-cats) 24.5em 50% / auto 100% no-repeat,
+                var(--tape-cats) 24.5em 50% / auto 100% no-repeat;
+          mask: var(--tape-cats) 24.5em 50% / auto 100% no-repeat,
+                var(--tape-cats) 24.5em 50% / auto 100% no-repeat,
+                var(--tape-cats) 24.5em 50% / auto 100% no-repeat;
+  -webkit-mask-composite: source-over;
+          mask-composite: add;
+  /* stuck on at its own angle, but kept inside the ink */
+  transform: rotate(-0.5deg);
+  transform-origin: 30em 50%;
+  clip-path: polygon(0.4em 0, 100% 0, calc(100% - 0.4em) 100%, 0 100%);
+  opacity: 0;
+  animation:
+    glitter-on 0.5s ease-out 1.6s forwards,
+    glitter-twinkle 7.2s steps(1) 2.1s infinite;
+}
+html.dark .post-content .irc__mark::after {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.9' numOctaves='1' seed='19' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 0.98  0 0 0 0 0.9  0 0 0 13 -5.4'/%3E%3C/filter%3E%3Crect width='160' height='40' filter='url(%23w)'/%3E%3C/svg%3E") 0 0 / 160px 40px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.6' numOctaves='1' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.62  0 0 0 0 0.45  0 0 0 0 0.16  0 0 0 11 -4.6'/%3E%3C/filter%3E%3Crect width='160' height='40' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 160px 40px,
+    color-mix(in srgb, var(--lc-gold) 40%, transparent);
+}
+@keyframes glitter-on { to { opacity: 1; } }
+/* glitter doesn't glide, it re-catches the light: the speck layers jump
+   to fresh offsets every so often, so a new set of flecks is lit */
+@keyframes glitter-twinkle {
+  0%    { background-position: 0 0, 0 0, 0 0; }
+  22%   { background-position: 37px 11px, -53px 7px, 0 0; }
+  41%   { background-position: -71px 23px, 89px -17px, 0 0; }
+  63%   { background-position: 113px -29px, 19px 31px, 0 0; }
+  84%   { background-position: -23px -5px, -97px 13px, 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-content .irc__mark::after { animation: none; opacity: 1; }
+}
+
+/* JS stroke: the simulated pen replaces the CSS fallback */
+.post-content .irc__mark.hl-js::before { display: none; }
+.post-content .hl-canvas {
+  position: absolute;
+  z-index: -1;
+  inset: -0.22em -0.45em -0.24em -0.7em;
+  width: calc(100% + 1.15em);
+  height: calc(100% + 0.46em);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+}
+/* wet ink: deeper and a touch glossy, drying back to pastel */
+.post-content .hl-canvas.wet { filter: saturate(1.45) brightness(0.92); }
+.post-content .hl-canvas.dry { filter: none; transition: filter 1.5s ease-out; }
+html.dark .post-content .hl-canvas { mix-blend-mode: normal; opacity: 0.2; }
+/* with JS, glitter waits for the pen to lift */
+.post-content .irc__mark.hl-js::after { animation-play-state: paused; }
+.post-content .irc__mark.hl-js.hl-done::after { animation-play-state: running; animation-delay: 0.7s, 1.2s; }
+
+/* JS: glitter shares the canvas box and is cut by the ink itself */
+.post-content .irc__mark.hl-js::after {
+  inset: -0.22em -0.45em -0.24em -0.7em;
+  transform: none;
+  clip-path: none;
+  -webkit-mask: var(--ink-mask, linear-gradient(transparent 0 0)) 0 0 / 100% 100% no-repeat,
+                var(--tape-cats) right 3em center / auto 100% no-repeat,
+                var(--tape-cats) right 3em center / auto 100% no-repeat,
+                var(--tape-cats) right 3em center / auto 100% no-repeat;
+          mask: var(--ink-mask, linear-gradient(transparent 0 0)) 0 0 / 100% 100% no-repeat,
+                var(--tape-cats) right 3em center / auto 100% no-repeat,
+                var(--tape-cats) right 3em center / auto 100% no-repeat,
+                var(--tape-cats) right 3em center / auto 100% no-repeat;
+  -webkit-mask-composite: source-in, source-over, source-over;
+          mask-composite: intersect, add, add;
+}

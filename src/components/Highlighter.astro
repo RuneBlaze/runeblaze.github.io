@@ -1,0 +1,163 @@
+---
+/* A chisel-tip highlighter stroke, simulated rather than revealed: a nib is
+   stamped along the row; ink deposited ∝ time spent, so the slow start, the
+   glide and the pause before lifting leave their own density. Streaks come
+   from a fixed per-nib ink profile; the line wobbles like a hand. The CSS
+   ::before stroke on .irc__mark is the no-JS fallback. */
+---
+<canvas class="hl-canvas" aria-hidden="true"></canvas>
+
+<script>
+  const INK = [236, 217, 138];
+
+  function rand(seed: number) {
+    return () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+  }
+
+  // 1-D value-noise fbm, then double domain warp (iq):
+  //   warped(u) = fbm(u + k·fbm(u + k·fbm(u)))
+  function makeNoise(seed: number) {
+    const r = rand(seed), L = 256, tab = new Float32Array(L);
+    for (let i = 0; i < L; i++) tab[i] = r() * 2 - 1;
+    const vn = (x: number) => {
+      const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f);
+      const a = tab[((i % L) + L) % L], b = tab[(((i + 1) % L) + L) % L];
+      return a + (b - a) * u;
+    };
+    const fbm = (x: number) => {
+      let v = 0, amp = 0.5, fr = 1;
+      for (let o = 0; o < 5; o++) { v += amp * vn(x * fr); fr *= 2.03; amp *= 0.5; }
+      return v / 0.97;
+    };
+    return (x: number) => {
+      const q = fbm(x + 1.7);
+      const w = fbm(x + 2.4 * q + 9.2);
+      return fbm(x + 2.4 * w + 3.1);
+    };
+  }
+
+  function setup(canvas: HTMLCanvasElement) {
+    const row = canvas.parentElement!;
+    row.classList.add('hl-js');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let done = false;
+
+    function draw(animate: boolean) {
+      const box = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const W = Math.round(box.width * dpr), H = Math.round(box.height * dpr);
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d')!;
+      ctx.clearRect(0, 0, W, H);
+
+      const r = rand(20170816);
+      const padY = H * 0.16;
+      const band = H - padY * 2;            // nib width = band height
+      const slant = band * 0.32;            // chisel held at an angle
+      const x0 = slant + 2 * dpr, x1 = W - 3 * dpr;
+
+      // ink profile across the nib: wetter edges, a few dry lanes
+      const N = Math.max(8, Math.round(band));
+      const prof = new Float32Array(N);
+      const lanes = Array.from({ length: 5 }, () => [r() * N, 0.6 + r() * 1.8, 0.18 + r() * 0.3]);
+      for (let i = 0; i < N; i++) {
+        const u = i / (N - 1);
+        let v = 0.82 + 0.3 * Math.exp(-u / 0.06) + 0.3 * Math.exp(-(1 - u) / 0.06);
+        for (const [c, w, d] of lanes) v -= d * Math.exp(-(((i - c) / w) ** 2));
+        prof[i] = Math.max(0.25, v * (0.94 + r() * 0.12));
+      }
+      // hand: everything the hand does is driven by double-warped fbm
+      const nz = makeNoise(1708);
+      const yAt = (x: number) => {
+        const u = x / W;
+        return padY - u * 0.9 * dpr + nz(u * 1.6 + 11) * 1.1 * dpr + nz(u * 7 + 31) * 0.3 * dpr;
+      };
+      const pressure = (x: number) => 0.86 + 0.26 * nz((x / W) * 2.6 + 47);
+      const twist = (x: number) => 1 + 0.14 * nz((x / W) * 2.1 + 73);
+
+      // one stamp = the nib's edge: a slanted column of profile-weighted ink
+      function stamp(x: number, a: number) {
+        const y = yAt(x), sl = slant * twist(x);
+        a *= pressure(x);
+        for (let i = 0; i < N; i++) {
+          const t = i / (N - 1);
+          ctx.fillStyle = `rgba(${INK[0]},${INK[1]},${INK[2]},${Math.min(1, a * prof[i])})`;
+          ctx.fillRect(x - t * sl, y + (band * i) / N, 1.4 * dpr, band / N + 0.6);
+        }
+      }
+
+      // motion: touch down, ease in, glide, ease out, dwell, lift
+      const T = 640, touch = 70, dwell = 90;
+      const ease = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+      const posAt = (t: number) => {
+        if (t <= touch) return x0;
+        if (t >= T - dwell) return x1;
+        const p = (t - touch) / (T - touch - dwell);
+        // speed surges and hesitations; sin(πp) pins both ends, small k keeps it monotonic
+        const pw = p + 0.055 * nz(p * 2.2 + 5) * Math.sin(Math.PI * p);
+        return x0 + (x1 - x0) * ease(Math.min(1, Math.max(0, pw)));
+      };
+      // felt nib: a steady coat wherever it touches, a little thinner at
+      // speed; dwelling in one spot keeps feeding ink (the pools)
+      const vmax = (x1 - x0) / ((T - touch - dwell) * 0.5);
+      let last = x0, tPrev = 0;
+
+      function step(t: number) {
+        const dt = Math.max(1, t - tPrev); tPrev = t;
+        const x = posAt(t);
+        const dist = x - last;
+        if (dist < 0.5) { stamp(x, 0.05 * (dt / 16)); last = x; return; }
+        const n = Math.max(1, Math.ceil(dist / (0.9 * dpr)));
+        const a = 0.34 - 0.1 * Math.min(1, dist / dt / vmax);
+        for (let k = 1; k <= n; k++) stamp(last + ((x - last) * k) / n, a);
+        last = x;
+      }
+
+      // hand the ink's footprint to CSS as a hard mask, so the glitter
+      // cats can only ever sit on ink
+      function exportMask() {
+        const img = ctx.getImageData(0, 0, W, H), d = img.data;
+        for (let i = 3; i < d.length; i += 4) d[i] = d[i] > 40 ? 255 : 0;
+        const m = document.createElement('canvas');
+        m.width = W; m.height = H;
+        m.getContext('2d')!.putImageData(img, 0, 0);
+        row.style.setProperty('--ink-mask', `url(${m.toDataURL()})`);
+      }
+
+      if (!animate) {
+        for (let t = 0; t <= T; t += 16) step(t);
+        exportMask();
+        canvas.classList.add('dry');
+        return;
+      }
+      let start = 0;
+      function frame(now: number) {
+        if (!start) start = now;
+        const t = Math.min(T, now - start);
+        step(t);
+        if (t < T) requestAnimationFrame(frame);
+        else { exportMask(); canvas.classList.add('dry'); row.classList.add('hl-done'); done = true; }
+      }
+      canvas.classList.add('wet');
+      requestAnimationFrame(frame);
+    }
+
+    if (reduce) { draw(false); row.classList.add('hl-done'); done = true; }
+    else setTimeout(() => draw(true), 350);
+
+    let rt = 0, w = 0;
+    new ResizeObserver(([e]) => {
+      const nw = Math.round(e.contentRect.width);
+      if (nw === w) return;
+      const first = w === 0; w = nw;
+      if (first || !done) return;
+      clearTimeout(rt);
+      rt = window.setTimeout(() => draw(false), 120);
+    }).observe(row);
+  }
+
+  document.querySelectorAll<HTMLCanvasElement>('.hl-canvas').forEach(setup);
+</script>
