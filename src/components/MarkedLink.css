@@ -1,62 +1,65 @@
-/* MarkedLink (React island): a link with a small note that reveals on
-   hover/focus. The note is absolutely positioned so it never reflows the line.
+/* MarkedLink (React island): a link carrying a short note — a spoiler
+   warning, or "archived snapshot". The note is a torn slip of the same washi
+   tape that covers the redactions, stuck just above the word; it is laid down
+   on hover/focus. It is absolutely positioned so it never reflows the line,
+   and drawn from an attribute so it is not picked up when the text is copied.
    Scoped under .post-content so it wins over the base link rule. */
 .post-content .ml {
   position: relative;
 }
-.post-content .ml__link {
-  text-decoration: underline dotted;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+/* warn = the plum of the tape; info = the page's own blue */
+.post-content .ml--warn {
+  --slip: var(--tape);
+  --slip-ink: var(--tape-ink);
+}
+.post-content .ml--info {
+  --slip: color-mix(in srgb, var(--spot) 30%, var(--bg));
+  --slip-ink: var(--accent);
 }
 .post-content .ml--warn .ml__link {
-  color: var(--accent);
-  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--em);
+  --hair: color-mix(in srgb, var(--em) 45%, transparent);
+  --stitch: var(--tape-ink);
 }
-.post-content .ml--warn .ml__link:hover {
-  text-decoration-color: var(--lc-clay);
-}
-.post-content .ml--info .ml__link {
-  color: var(--accent-2);
-  text-decoration-color: color-mix(in srgb, var(--accent-2) 50%, transparent);
-}
-.post-content .ml--info .ml__link:hover {
-  text-decoration-color: var(--accent-2);
+.post-content .ml--warn .ml__link:hover,
+.post-content .ml--warn .ml__link:focus-visible {
+  color: var(--em);
 }
 
 .post-content .ml__flag {
   position: absolute;
-  left: 0;
-  bottom: calc(100% + 0.35em);
+  left: -0.3em;
+  bottom: calc(100% - 0.05em);
   white-space: nowrap;
-  font-size: 0.62em;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  background: var(--bg); /* masks text underneath; not a panel */
-  padding: 0.05em 0.4em 0.05em 0;
+  font-size: 0.68em;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  color: var(--slip-ink);
+  background: var(--tape-grain), linear-gradient(var(--slip), var(--slip));
+  background-size: auto 100%, auto;
+  padding: 0.08em 0.7em 0.1em;
+  /* torn ends, like the redaction tape */
+  clip-path: polygon(0.18em 0, 100% 0, calc(100% - 0.12em) 22%, 100% 46%, calc(100% - 0.16em) 72%, calc(100% - 0.04em) 100%, 0 100%, 0.14em 76%, 0 52%, 0.16em 26%);
   opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.18s ease, transform 0.22s ease;
+  transform: translateY(3px) rotate(-1.2deg);
+  transform-origin: left bottom;
+  transition: opacity 0.18s ease, transform 0.28s cubic-bezier(0.2, 0.75, 0.3, 1);
   pointer-events: none;
   z-index: 3;
 }
-.post-content .ml--warn .ml__flag {
-  color: var(--accent);
-}
-.post-content .ml--info .ml__flag {
-  color: var(--accent-2);
+.post-content .ml__flag::before {
+  content: attr(data-note);
 }
 .post-content .ml.is-hot .ml__flag {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) rotate(-1.2deg);
 }
 @media (prefers-reduced-motion: reduce) {
-  .post-content .ml__flag {
-    transition: opacity 0.18s ease;
-    transform: none;
-  }
+  .post-content .ml__flag,
   .post-content .ml.is-hot .ml__flag {
-    transform: none;
+    transition: opacity 0.18s ease;
+    transform: rotate(-1.2deg);
   }
 }

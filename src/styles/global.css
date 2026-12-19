@@ -63,7 +63,7 @@
   --quiet:      #6a5f57;   /* meta / deemph — readable warm gray */
   --rule:       #d8ccb3;   /* hairline rules — light, subtle */
   --code-bg:    var(--paper-raised);
-  --em:         #6e333a;   /* emphasis — dark maroon */
+  --em:         #6b3d7a;   /* emphasis — plum, the second ink (the tape's) */
 
   --radius:     3px;
   --main-width: 680px;
@@ -81,7 +81,7 @@ html.dark {
   --quiet:     var(--lc-taupe);
   --rule:      var(--lc-mauvegray);
   --code-bg:   #4b3d44;
-  --em:        #cf9aa0;
+  --em:        #d9bfe0;
   --glow:      rgba(186, 145, 88, 0.05);
 }
 
@@ -492,7 +492,7 @@ html.dark .theme-toggle .icon-moon { display: inline; }
 /* lists — small golden Lost Century dots */
 .post-content ul { list-style: disc; padding-left: 1.2rem; }
 .post-content ul > li { padding-left: 0.2rem; }
-.post-content ul > li::marker { color: var(--lc-gold); font-size: 0.85em; }
+.post-content ul > li::marker { color: var(--spot); font-size: 0.85em; }
 
 .post-content code {
   font-family: "Iosevka Etoile", ui-monospace, SFMono-Regular, monospace;
@@ -695,14 +695,16 @@ html.dark .post-content .plate:hover .plate__media { filter: brightness(0.98); }
    over it (back side up, print mirrored through, a crease at the fold),
    lifting and thinning out until it's gone. Leaving re-lays it. */
 :root {
-  --tape: color-mix(in srgb, var(--lc-clay) 46%, var(--paper));
+  --tape: #e4d4e5;
+  --tape-ink: #784884;                /* the cat print, and the words under the tape */
   --tape-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='60'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035 0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-  --tape-cats: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 19' width='120' height='19'%3E%3Cg fill='%23a8583f' opacity='.4' transform='translate(5 0.6) scale(.82)'%3E%3Cpath d='M5 7.2L5.4 3.6L7.4 5.6Q8.2 5.4 9 5.6L11 3.6L11.4 7.2Q11.9 8.4 11.4 9.4Q13 11.5 12.4 14.2Q12 15.6 10.4 15.8L6 15.8Q4.4 15.6 4 14.2Q3.4 11.5 5 9.4Q4.5 8.4 5 7.2Z'/%3E%3Cpath fill='none' stroke='%23a8583f' stroke-width='1.1' stroke-linecap='round' d='M11.8 15.4Q15.2 15.4 14.6 12.4'/%3E%3C/g%3E%3Cg fill='%23a8583f' opacity='.3'%3E%3Ccircle cx='33' cy='5' r='.9'/%3E%3Ccircle cx='38.5' cy='11' r='.6'/%3E%3Ccircle cx='34.5' cy='15' r='.75'/%3E%3C/g%3E%3Cg fill='%23a8583f' opacity='.4'%3E%3Ccircle cx='60' cy='20.6' r='4.4'/%3E%3Cpath d='M56.1 18.2L56.5 13.6L59.1 16.6ZM60.9 16.6L63.5 13.6L63.9 18.2Z'/%3E%3C/g%3E%3Cg fill='%23a8583f' opacity='.4' transform='translate(64 -1.2) scale(.72) rotate(-6 27 12)'%3E%3Cpath d='M20 13Q20 9.4 24 9.2L30 9.2Q33.6 9.4 33.6 12.6Q33.6 15.6 31 15.6L22.4 15.6Q20 15.6 20 13Z'/%3E%3Ccircle cx='22.6' cy='10.4' r='2.9'/%3E%3Cpath d='M20.2 9.4L20.3 6.6L22.1 8.1ZM23.1 7.8L24.9 6.6L25.1 9.4Z'/%3E%3Cpath fill='none' stroke='%23a8583f' stroke-width='1.1' stroke-linecap='round' d='M33.2 14.6Q35.8 14.6 35.4 12.4'/%3E%3C/g%3E%3Cg fill='%23a8583f' opacity='.3' transform='rotate(14 106 9)'%3E%3Cellipse cx='106' cy='10.4' rx='1.7' ry='1.35'/%3E%3Ccircle cx='103.9' cy='7.9' r='.6'/%3E%3Ccircle cx='105.3' cy='6.9' r='.6'/%3E%3Ccircle cx='106.9' cy='6.9' r='.6'/%3E%3Ccircle cx='108.2' cy='7.9' r='.6'/%3E%3C/g%3E%3C/svg%3E");
+  --tape-cats: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 19' width='120' height='19'%3E%3Cg fill='%23784884' opacity='0.54' transform='translate(5 0.6) scale(.82)'%3E%3Cpath d='M5 7.2L5.4 3.6L7.4 5.6Q8.2 5.4 9 5.6L11 3.6L11.4 7.2Q11.9 8.4 11.4 9.4Q13 11.5 12.4 14.2Q12 15.6 10.4 15.8L6 15.8Q4.4 15.6 4 14.2Q3.4 11.5 5 9.4Q4.5 8.4 5 7.2Z'/%3E%3Cpath fill='none' stroke='%23784884' stroke-width='1.1' stroke-linecap='round' d='M11.8 15.4Q15.2 15.4 14.6 12.4'/%3E%3C/g%3E%3Cg fill='%23784884' opacity='0.41'%3E%3Ccircle cx='33' cy='5' r='.9'/%3E%3Ccircle cx='38.5' cy='11' r='.6'/%3E%3Ccircle cx='34.5' cy='15' r='.75'/%3E%3C/g%3E%3Cg fill='%23784884' opacity='0.54'%3E%3Ccircle cx='60' cy='20.6' r='4.4'/%3E%3Cpath d='M56.1 18.2L56.5 13.6L59.1 16.6ZM60.9 16.6L63.5 13.6L63.9 18.2Z'/%3E%3C/g%3E%3Cg fill='%23784884' opacity='0.54' transform='translate(64 -1.2) scale(.72) rotate(-6 27 12)'%3E%3Cpath d='M20 13Q20 9.4 24 9.2L30 9.2Q33.6 9.4 33.6 12.6Q33.6 15.6 31 15.6L22.4 15.6Q20 15.6 20 13Z'/%3E%3Ccircle cx='22.6' cy='10.4' r='2.9'/%3E%3Cpath d='M20.2 9.4L20.3 6.6L22.1 8.1ZM23.1 7.8L24.9 6.6L25.1 9.4Z'/%3E%3Cpath fill='none' stroke='%23784884' stroke-width='1.1' stroke-linecap='round' d='M33.2 14.6Q35.8 14.6 35.4 12.4'/%3E%3C/g%3E%3Cg fill='%23784884' opacity='0.41' transform='rotate(14 106 9)'%3E%3Cellipse cx='106' cy='10.4' rx='1.7' ry='1.35'/%3E%3Ccircle cx='103.9' cy='7.9' r='.6'/%3E%3Ccircle cx='105.3' cy='6.9' r='.6'/%3E%3Ccircle cx='106.9' cy='6.9' r='.6'/%3E%3Ccircle cx='108.2' cy='7.9' r='.6'/%3E%3C/g%3E%3C/svg%3E");
 }
 html.dark {
-  --tape: color-mix(in srgb, var(--lc-maroon) 80%, var(--bg));
+  --tape: #5b4760;
+  --tape-ink: #dfc4e4;
   --tape-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='60'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035 0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.3 -0.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-  --tape-cats: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 19' width='120' height='19'%3E%3Cg fill='%23e6b2a8' opacity='.34' transform='translate(5 0.6) scale(.82)'%3E%3Cpath d='M5 7.2L5.4 3.6L7.4 5.6Q8.2 5.4 9 5.6L11 3.6L11.4 7.2Q11.9 8.4 11.4 9.4Q13 11.5 12.4 14.2Q12 15.6 10.4 15.8L6 15.8Q4.4 15.6 4 14.2Q3.4 11.5 5 9.4Q4.5 8.4 5 7.2Z'/%3E%3Cpath fill='none' stroke='%23e6b2a8' stroke-width='1.1' stroke-linecap='round' d='M11.8 15.4Q15.2 15.4 14.6 12.4'/%3E%3C/g%3E%3Cg fill='%23e6b2a8' opacity='.26'%3E%3Ccircle cx='33' cy='5' r='.9'/%3E%3Ccircle cx='38.5' cy='11' r='.6'/%3E%3Ccircle cx='34.5' cy='15' r='.75'/%3E%3C/g%3E%3Cg fill='%23e6b2a8' opacity='.34'%3E%3Ccircle cx='60' cy='20.6' r='4.4'/%3E%3Cpath d='M56.1 18.2L56.5 13.6L59.1 16.6ZM60.9 16.6L63.5 13.6L63.9 18.2Z'/%3E%3C/g%3E%3Cg fill='%23e6b2a8' opacity='.34' transform='translate(64 -1.2) scale(.72) rotate(-6 27 12)'%3E%3Cpath d='M20 13Q20 9.4 24 9.2L30 9.2Q33.6 9.4 33.6 12.6Q33.6 15.6 31 15.6L22.4 15.6Q20 15.6 20 13Z'/%3E%3Ccircle cx='22.6' cy='10.4' r='2.9'/%3E%3Cpath d='M20.2 9.4L20.3 6.6L22.1 8.1ZM23.1 7.8L24.9 6.6L25.1 9.4Z'/%3E%3Cpath fill='none' stroke='%23e6b2a8' stroke-width='1.1' stroke-linecap='round' d='M33.2 14.6Q35.8 14.6 35.4 12.4'/%3E%3C/g%3E%3Cg fill='%23e6b2a8' opacity='.26' transform='rotate(14 106 9)'%3E%3Cellipse cx='106' cy='10.4' rx='1.7' ry='1.35'/%3E%3Ccircle cx='103.9' cy='7.9' r='.6'/%3E%3Ccircle cx='105.3' cy='6.9' r='.6'/%3E%3Ccircle cx='106.9' cy='6.9' r='.6'/%3E%3Ccircle cx='108.2' cy='7.9' r='.6'/%3E%3C/g%3E%3C/svg%3E");
+  --tape-cats: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 19' width='120' height='19'%3E%3Cg fill='%23dfc4e4' opacity='0.48' transform='translate(5 0.6) scale(.82)'%3E%3Cpath d='M5 7.2L5.4 3.6L7.4 5.6Q8.2 5.4 9 5.6L11 3.6L11.4 7.2Q11.9 8.4 11.4 9.4Q13 11.5 12.4 14.2Q12 15.6 10.4 15.8L6 15.8Q4.4 15.6 4 14.2Q3.4 11.5 5 9.4Q4.5 8.4 5 7.2Z'/%3E%3Cpath fill='none' stroke='%23dfc4e4' stroke-width='1.1' stroke-linecap='round' d='M11.8 15.4Q15.2 15.4 14.6 12.4'/%3E%3C/g%3E%3Cg fill='%23dfc4e4' opacity='0.36'%3E%3Ccircle cx='33' cy='5' r='.9'/%3E%3Ccircle cx='38.5' cy='11' r='.6'/%3E%3Ccircle cx='34.5' cy='15' r='.75'/%3E%3C/g%3E%3Cg fill='%23dfc4e4' opacity='0.48'%3E%3Ccircle cx='60' cy='20.6' r='4.4'/%3E%3Cpath d='M56.1 18.2L56.5 13.6L59.1 16.6ZM60.9 16.6L63.5 13.6L63.9 18.2Z'/%3E%3C/g%3E%3Cg fill='%23dfc4e4' opacity='0.48' transform='translate(64 -1.2) scale(.72) rotate(-6 27 12)'%3E%3Cpath d='M20 13Q20 9.4 24 9.2L30 9.2Q33.6 9.4 33.6 12.6Q33.6 15.6 31 15.6L22.4 15.6Q20 15.6 20 13Z'/%3E%3Ccircle cx='22.6' cy='10.4' r='2.9'/%3E%3Cpath d='M20.2 9.4L20.3 6.6L22.1 8.1ZM23.1 7.8L24.9 6.6L25.1 9.4Z'/%3E%3Cpath fill='none' stroke='%23dfc4e4' stroke-width='1.1' stroke-linecap='round' d='M33.2 14.6Q35.8 14.6 35.4 12.4'/%3E%3C/g%3E%3Cg fill='%23dfc4e4' opacity='0.36' transform='rotate(14 106 9)'%3E%3Cellipse cx='106' cy='10.4' rx='1.7' ry='1.35'/%3E%3Ccircle cx='103.9' cy='7.9' r='.6'/%3E%3Ccircle cx='105.3' cy='6.9' r='.6'/%3E%3Ccircle cx='106.9' cy='6.9' r='.6'/%3E%3Ccircle cx='108.2' cy='7.9' r='.6'/%3E%3C/g%3E%3C/svg%3E");
 }
 @property --peel { syntax: "<number>"; inherits: true; initial-value: 0; }
 
@@ -738,7 +740,7 @@ html.dark {
 .post-content .redacted:hover,
 .post-content .redacted:focus {
   --peel: 1;
-  color: var(--em);
+  color: var(--tape-ink);
   /* peeling: the adhesive resists at first, then gives */
   transition: --peel 1.05s cubic-bezier(0.62, 0, 0.22, 1), color 0s;
 }
@@ -840,7 +842,7 @@ html.dark {
   --tape-veil: color-mix(in srgb, var(--tape-back) 45%, transparent);
 }
 html.dark {
-  --tape-back: color-mix(in srgb, var(--tape) 82%, var(--lc-clay));
+  --tape-back: color-mix(in srgb, var(--tape) 88%, #fff);
 }
 
 .post-content .redacted:focus-visible {
@@ -897,8 +899,7 @@ html.dark {
   color: var(--quiet);
 }
 .post-content .irc b.n1 { color: var(--accent-2); }
-.post-content .irc b.n2 { color: var(--lc-bronze); }
-html.dark .post-content .irc b.n2 { color: var(--lc-gold); }
+.post-content .irc b.n2 { color: var(--em); }
 .post-content .irc span {
   min-width: 0;
   overflow-wrap: anywhere;

@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import '../styles/press.css';
+import { vars, defs } from '../press/theme';
 
 interface Props {
   title?: string;
@@ -71,6 +73,9 @@ const isActive = (href: string) => {
       })(document);
     </script>
 
+    <!-- ornaments and textures of the printed-matter theme -->
+    <style is:inline set:html={vars}></style>
+
     <!-- no-FOUC theme: set .dark before paint -->
     <script is:inline>
       (function () {
@@ -84,6 +89,7 @@ const isActive = (href: string) => {
   </head>
 
   <body>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute" set:html={defs}></svg>
     <header class="site-header">
       <nav class="nav">
         <a class="logo" href="/">RuneBlaze</a>
@@ -126,11 +132,18 @@ const isActive = (href: string) => {
 
     <script>
       const btn = document.getElementById('theme-toggle');
-      btn?.addEventListener('click', () => {
+      const flip = () => {
         const isDark = document.documentElement.classList.toggle('dark');
         try {
           localStorage.setItem('theme', isDark ? 'dark' : 'light');
         } catch (e) {}
+      };
+      // Cross-fade the two themes as flat snapshots (a view transition), so
+      // the filtered type is drawn once per theme, not once per frame.
+      btn?.addEventListener('click', () => {
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (still || !document.startViewTransition) flip();
+        else document.startViewTransition(flip);
       });
     </script>
   </body>

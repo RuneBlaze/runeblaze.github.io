@@ -1,0 +1,306 @@
+/* Printed-matter theme, layered over global.css: paper, pressed type, the
+   stitch band and its ornaments. Variables come from src/press/theme.ts. */
+
+/* ---------- inks and paper ---------- */
+:root {
+  --paper: #faf6ec;
+  --accent: var(--spot-deep);
+  --accent-2: color-mix(in srgb, var(--spot-deep) 62%, var(--ink));
+}
+:root.dark {
+  --accent: var(--spot);
+  --accent-2: color-mix(in srgb, var(--spot) 62%, var(--ink));
+}
+:root { --press: url(#press); --press-soft: url(#press-soft); }
+:root.dark { --press: url(#press-d); --press-soft: url(#press-soft-d); }
+/* theme switch: no per-property colour fade (every frame of it would re-run
+   every filter); the two themes cross-fade as snapshots instead — see the
+   view transition in Base.astro */
+:root body { transition: none !important; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.38s; animation-timing-function: ease; }
+:root body { background-image: var(--paper-tex); background-size: 512px 512px; background-attachment: scroll; }
+
+/* heavy type is struck into the sheet */
+:root .logo,
+:root .post-content strong,
+:root .post-content b,
+:root .post-content h2,
+:root .post-content h3,
+:root .post-content h5,
+:root .infobox-title { filter: var(--press); }
+/* nicknames in the log are a terminal's bold, not struck type */
+:root .post-content .irc b { filter: none; }
+/* link hover: the hairline under the word turns into a running stitch, left
+   to right, in the ink of the band. Both are background layers: the stitch
+   grows from the left while the hairline shrinks towards the right at the
+   same rate, so the line is converted where the needle passes and nothing
+   blinks out. The dashes are a fixed size; only the sewn length grows. */
+:root .post-content a {
+  --hair: color-mix(in srgb, var(--accent) 38%, transparent);
+  text-decoration: none;
+  background:
+    repeating-linear-gradient(90deg, var(--stitch, var(--spot)) 0 4px, transparent 4px 7px) left 0 bottom 0.06em / 0% 1.5px no-repeat,
+    linear-gradient(var(--hair), var(--hair)) right 0 bottom 0.08em / 100% 1px no-repeat;
+  transition: background-size 0.32s cubic-bezier(0.4, 0, 0.6, 1);
+}
+:root .post-content a:hover,
+:root .post-content a:focus-visible {
+  color: var(--accent); background-size: 100% 1.5px, 0% 1px;
+  transition: background-size 0.5s cubic-bezier(0.4, 0, 0.6, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .post-content a, :root .post-content a:hover { transition: none; }
+}
+
+/* running text: no filter (a filter per paragraph made the page crawl).
+   One layer of sheet-coloured specks lies over the text column instead, so
+   the ink breaks up a little; the card and the plate sit above it. */
+:root .post-content { position: relative; }
+:root .post-content::after {
+  content: ""; position: absolute; inset: -0.5rem; z-index: 1; pointer-events: none;
+  background: var(--specks) 0 0 / 256px 256px;
+}
+:root .post-content .infobox,
+:root .post-content .plate { position: relative; z-index: 2; }
+:root #menu a { filter: var(--press-soft); }
+
+/* nav feedback: the same running stitch as the text links is sewn in under
+   the word on hover and stays under the current page; pressing the word
+   pushes it a pixel into the sheet */
+:root #menu a,
+:root .logo {
+  background: repeating-linear-gradient(90deg, var(--spot) 0 4px, transparent 4px 7px) left 0 bottom 0.12em / 0% 2px no-repeat;
+  padding-bottom: 0.1em;
+  transition: color 0.18s ease, background-size 0.28s cubic-bezier(0.4, 0, 0.6, 1), transform 0.08s ease;
+}
+:root #menu a:hover,
+:root #menu a:focus-visible,
+:root #menu a.active,
+:root .logo:hover,
+:root .logo:focus-visible {
+  background-size: 100% 2px;
+  transition: color 0.18s ease, background-size 0.4s cubic-bezier(0.4, 0, 0.6, 1), transform 0.08s ease;
+}
+:root #menu a, :root .logo { display: inline-block; }
+:root #menu a:active,
+:root .logo:active,
+:root .theme-toggle:active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) {
+  :root #menu a, :root .logo { transition: none; }
+}
+
+/* theme toggle: a printed sort instead of a line icon */
+:root .theme-toggle svg { display: none !important; }
+:root .theme-toggle {
+  width: 1.2rem; height: 1.2rem; transform: translateY(0.14rem);
+  background: var(--i-theme) center / contain no-repeat;
+  filter: var(--press);
+}
+/* the sun turns a notch, the moon tips, when the pointer is on it */
+:root .theme-toggle { transition: rotate 0.35s cubic-bezier(0.3, 0.7, 0.3, 1); }
+:root .theme-toggle:hover, :root .theme-toggle:focus-visible { rotate: 45deg; }
+:root.dark .theme-toggle:hover, :root.dark .theme-toggle:focus-visible { rotate: -18deg; }
+:root .theme-toggle:active { transform: translateY(calc(0.14rem + 1px)); }
+@media (prefers-reduced-motion: reduce) { :root .theme-toggle { transition: none; } }
+
+/* ---------- the stitch band and its small relatives ----------
+   the band under the nav and (mirrored) above the footer; a hairline with a
+   centre ornament as the section break; a star before each heading */
+:root .nav { position: relative; padding-bottom: calc(22px + 1.25rem); }
+:root .nav::after,
+:root .site-footer .inner::before {
+  content: ""; position: absolute; left: 1.25rem; right: 1.25rem; height: 22px;
+  background: var(--b-band) left top / 14px 22px round no-repeat;
+  filter: url(#press-orn);
+}
+:root .nav::after { bottom: 0; }
+:root .site-footer { border-top: 0; }
+:root .site-footer .inner { position: relative; padding-top: calc(22px + 1.4rem); }
+:root .site-footer .inner::before { top: 0; transform: scaleY(-1); }
+
+:root .post-content hr,
+:root .footnotes::before {
+  content: ""; display: block; height: 15px; border: 0;
+  margin: 2.8rem 24% 1.8rem;
+  background: var(--b-flourish) center / 2100px 15px no-repeat;
+  filter: url(#press-orn);
+}
+:root .footnotes { border-top: 0; }
+
+:root .post-content h3::before {
+  width: 0.9rem; height: 0.9rem; margin-right: 0.5rem;
+  border: 0; transform: none; vertical-align: -0.04em;
+  background: var(--b-star) center / contain no-repeat;
+  filter: url(#press-orn);
+}
+
+/* the wiki box, set like the pad itself and its belly band.
+   From the A-3 sheet: the stitch band with its lace above, the same mirrored
+   below, and a plain field between — no sides, no fill, no shadow.
+   From the band: a narrow centred column, each entry parted from the next by
+   a short hairline, and a small maker's mark at the foot. */
+:root .post-content .infobox {
+  position: relative; width: 12.5rem; margin: 0.3rem 0 1.4rem 2rem;
+  border: 0; border-radius: 0; background: none; box-shadow: none;
+  padding: 26px 0 28px; text-align: center;
+}
+:root .post-content .infobox::before,
+:root .post-content .infobox::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 17px;
+  background: var(--b-band) left top / 10.9px 17px round no-repeat;
+  filter: url(#press-orn);
+}
+:root .post-content .infobox::before { top: 0; }
+:root .post-content .infobox::after { bottom: 0; transform: scaleY(-1); }
+:root .infobox-title {
+  background: none; border: 0; padding: 0.35rem 0 0.75rem; text-align: center;
+  font-size: 1rem; letter-spacing: 0.05em;
+}
+:root .infobox-rows { padding: 0; }
+:root .infobox-rows > div,
+:root .infobox-links {
+  display: block; position: relative; margin: 0; padding: 0.7rem 0 0.72rem;
+  background: none; border: 0;
+}
+:root .infobox-rows > div::before,
+:root .infobox-links::before {
+  content: ""; position: absolute; top: 0; left: 50%; width: 2.4rem; height: 1px;
+  transform: translateX(-50%); background: var(--spot);
+}
+:root .infobox-rows dt,
+:root .infobox-links-label { display: block; margin: 0 0 0.22rem; }
+:root .infobox-rows dd { margin: 0; }
+:root .infobox-links a { margin: 0 0.3rem; }
+:root .infobox-links::after {
+  content: ""; display: block; width: 1.15rem; height: 1.15rem; margin: 0.95rem auto 0;
+  background: var(--b-cat) center / contain no-repeat; filter: url(#press-orn);
+}
+@media (max-width: 640px) {
+  :root .post-content .infobox { width: auto; margin: 0 0 1.8rem; }
+}
+
+/* ---------- the roster on /fun/, set as a leaf of the ring memo pad ----------
+   the stitch band across the head with eyelet lace above it (the ring holes,
+   as stitched eyelets),
+   and each entry written on its own ruled line. No sides: the leaf is the
+   page's own paper. The entry numbers are in the tape's plum, like a
+   numbering stamp. */
+:root .post-content .ledger--pad {
+  --gutter: 5.4rem;
+  position: relative; gap: 0; margin: 1.6rem 0 2rem; padding-top: 36px;
+}
+:root .post-content .ledger--pad::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 25.2px;
+  background: var(--b-eyelet) left top / 10.9px 25.2px round no-repeat;
+  filter: url(#press-orn);
+}
+:root .post-content .ledger--pad > div {
+  padding: 0.66rem 0.15rem 0.6rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--spot) 60%, transparent);
+}
+:root .post-content .ledger--pad dt {
+  color: var(--ink); font-size: 0.9rem; font-weight: 700; filter: var(--press);
+}
+:root .post-content .ledger--pad .no {
+  display: inline-block; min-width: 6.4em; margin-right: 0.3em;
+  color: var(--tape-ink); letter-spacing: 0.02em;
+}
+@media (max-width: 480px) {
+  :root .post-content .ledger--pad .no { min-width: 0; }
+}
+
+/* ---------- /portfolio/: the works as a pad's set list ----------
+   The games run down a ruled leaf (eyelet band at the head, a line under each entry)
+   with the year hung in the gutter; awards are noted in the tape's plum
+   beside a stitch star. */
+:root .post-content .plate__frame { position: relative; display: block; background: none; }
+:root .post-content .plate__media { border-color: color-mix(in srgb, var(--ink) 22%, transparent); }
+
+/* award line: sentence case in plum, after a stitch star */
+:root .plate__label {
+  font-size: 0.8rem; font-weight: 400; text-transform: none; letter-spacing: 0.01em;
+  color: var(--tape-ink); margin-bottom: 0.1rem;
+}
+:root .plate__label::before {
+  content: ""; display: inline-block; width: 0.72rem; height: 0.72rem; margin-right: 0.4rem;
+  background: var(--b-star) center / contain no-repeat; vertical-align: -0.05em;
+}
+:root .plate__cap a { font-size: 1.06rem; }
+
+/* the leaf */
+:root .post-content .catalogue { position: relative; gap: 0; margin: 2.6rem 0 1.4rem; padding-top: 30px; }
+:root .post-content .catalogue::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 25.2px;
+  background: var(--b-eyelet) left top / 10.9px 25.2px round no-repeat;
+  filter: url(#press-orn);
+}
+:root .post-content .catalogue .plate--strip {
+  display: grid; grid-template-columns: 3.6rem 1fr; column-gap: 1rem; align-items: start;
+  padding: 1.5rem 0.15rem 1.25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--spot) 60%, transparent);
+}
+:root .post-content .plate__yr {
+  grid-column: 1; grid-row: 1 / span 2;
+  font-weight: 700; font-size: 0.95rem; line-height: 1.2; color: var(--ink);
+  font-variant-numeric: tabular-nums; filter: var(--press);
+}
+:root .post-content .plate--strip .plate__frame,
+:root .post-content .plate--strip .plate__cap { grid-column: 2; }
+@media (max-width: 480px) {
+  :root .post-content .catalogue .plate--strip { grid-template-columns: 1fr; row-gap: 0.7rem; }
+  :root .post-content .plate__yr,
+  :root .post-content .plate--strip .plate__frame,
+  :root .post-content .plate--strip .plate__cap { grid-column: 1; grid-row: auto; }
+}
+
+/* named entries (open source, music): the name hangs in a wide gutter in the
+   heavy type and is the link; a plum note (the language) leads the line */
+/* three columns: the year in the same gutter and type as the games' years,
+   then the name, then the line */
+:root .post-content .ledger--names { --gutter: 13.4rem; }
+:root .post-content .ledger--names > div { grid-template-columns: 3.6rem var(--gutter) 1fr; column-gap: 1rem; }
+:root .post-content .ledger--names dd.when {
+  grid-column: 1; grid-row: 1;
+  font-weight: 700; font-size: 0.95rem; line-height: 1.45; color: var(--ink);
+  font-variant-numeric: tabular-nums; filter: var(--press);
+}
+:root .post-content .ledger--names dt { grid-column: 2; grid-row: 1; }
+:root .post-content .ledger--names dd:not(.when) { grid-column: 3; grid-row: 1; margin-top: 0; }
+:root .post-content .ledger--names dt { font-size: 0.98rem; line-height: 1.45; text-transform: none; letter-spacing: 0; filter: none; }
+:root .post-content .ledger--names dt a { color: var(--ink); font-weight: 700; }
+:root .post-content .ledger--names dt em { color: inherit; }
+:root .post-content .ledger--names .no { display: block; min-width: 0; margin: 0 0 0.05rem; font-size: 0.8rem; line-height: 1.5; }
+@media (max-width: 560px) {
+  :root .post-content .ledger--names > div { grid-template-columns: 3.6rem 1fr; row-gap: 0.15rem; }
+  :root .post-content .ledger--names dt { grid-column: 2; grid-row: 1; }
+  :root .post-content .ledger--names dd:not(.when) { grid-column: 2; grid-row: 2; }
+}
+
+/* ---------- the bilingual note, written on a ruled leaf ----------
+   No side bar. The Japanese sits on ruled lines, one per line of text, under
+   a short run of the stitch band, as if written on a sheet of the pad. The
+   translation follows off the lines, smaller, flagged with a slip of tape. */
+:root .post-content blockquote.quote-ja {
+  position: relative; border: 0; margin: 2.2rem 0 0; padding: 30px 0.3rem 0;
+  background:
+    linear-gradient(to bottom, transparent calc(1.95em - 1px), color-mix(in srgb, var(--spot) 55%, transparent) calc(1.95em - 1px))
+    0 -1.365em / 100% 1.95em repeat-y content-box;
+}
+:root .post-content blockquote.quote-ja::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 17px;
+  background: var(--b-band) left top / 10.9px 17px round no-repeat;
+  filter: url(#press-orn);
+}
+:root .post-content blockquote.quote-gloss {
+  border: 0; margin: 0.9rem 0 2.2rem; padding: 0 0.3rem;
+}
+:root .post-content .gloss-label {
+  display: inline-block; margin-right: 0.45em; padding: 0.02em 0.55em 0.06em;
+  font-style: normal; font-weight: 400; font-size: 0.72rem; letter-spacing: 0.06em; line-height: 1.5;
+  color: var(--tape-ink);
+  background: var(--tape-grain), linear-gradient(var(--tape), var(--tape));
+  background-size: auto 100%, auto;
+  clip-path: polygon(0.18em 0, 100% 0, calc(100% - 0.12em) 22%, 100% 46%, calc(100% - 0.16em) 72%, calc(100% - 0.04em) 100%, 0 100%, 0.14em 76%, 0 52%, 0.16em 26%);
+  rotate: -2deg; vertical-align: 0.08em;
+}
