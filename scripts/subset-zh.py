@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["fonttools", "brotli"]
 # ///
-"""Bake the Simplified Chinese web font: LXGW WenKai, cut down to the
+"""Bake the Simplified Chinese web font: LXGW WenKai Medium, cut down to the
 characters the site actually sets in lang="zh-Hans" / "zh-CN" spans.
 
     uv run scripts/subset-zh.py
@@ -18,9 +18,9 @@ from pathlib import Path
 from fontTools import subset
 
 VERSION = "v1.530"
-URL = f"https://github.com/lxgw/LxgwWenKai/releases/download/{VERSION}/LXGWWenKai-Regular.ttf"
+URL = f"https://github.com/lxgw/LxgwWenKai/releases/download/{VERSION}/LXGWWenKai-Medium.ttf"
 ROOT = Path(__file__).resolve().parent.parent
-CACHE = Path.home() / ".cache" / "runeblaze-fonts" / f"LXGWWenKai-Regular-{VERSION}.ttf"
+CACHE = Path.home() / ".cache" / "runeblaze-fonts" / f"LXGWWenKai-Medium-{VERSION}.ttf"
 OUT = ROOT / "public" / "fonts" / "lxgw-wenkai-zh.woff2"
 
 # common full-width punctuation, so a new sentence does not fall back for a comma

@@ -28,7 +28,9 @@
   src: url("/fonts/iosevka-etoile-bold.woff2") format("woff2");
 }
 /* Simplified Chinese: LXGW WenKai, subset to the characters the site uses
-   (scripts/subset-zh.py; licence in /fonts/LXGW-WenKai-OFL.txt) */
+   (scripts/subset-zh.py; licence in /fonts/LXGW-WenKai-OFL.txt). The file is
+   the Medium cut, served as the normal weight: the Regular read too thin
+   beside Iosevka */
 @font-face {
   font-family: "LXGW WenKai";
   font-style: normal;
