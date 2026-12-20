@@ -119,6 +119,11 @@
 :root .site-footer .inner { position: relative; padding-top: calc(22px + 1.4rem); }
 :root .site-footer .inner::before { top: 0; transform: scaleY(-1); }
 
+/* the imprint at the foot is struck like the headings: heavy type in the
+   text ink, pressed into the sheet; the links beside it like the menu's */
+:root .site-footer .imprint { color: var(--ink); font-weight: 700; letter-spacing: 0.01em; filter: var(--press); }
+:root .site-footer a { filter: var(--press-soft); }
+
 :root .post-content hr,
 :root .footnotes::before {
   content: ""; display: block; height: 15px; border: 0;

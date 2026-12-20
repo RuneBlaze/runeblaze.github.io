@@ -30,7 +30,7 @@ src/
     portfolio.mdx        /portfolio/ (works)
     404.astro
 public/
-  fonts/   images/   favicon.svg
+  fonts/   images/   press/   favicon.png
 ```
 
 Content is MDX, so React islands can be dropped in later for microinteractivity

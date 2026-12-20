@@ -28,8 +28,12 @@ const isActive = (href: string) => {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 64x64" />
-    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <!-- the mark has no tile behind it, so it changes ink with the browser's own theme -->
+    <link rel="icon" href="/favicon-dark.ico" sizes="16x16 32x32 64x64" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon-dark.png" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 64x64" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" media="(prefers-color-scheme: light)" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
@@ -121,7 +125,7 @@ const isActive = (href: string) => {
 
     <footer class="site-footer">
       <div class="inner">
-        <span>© RuneBlaze</span>
+        <span class="imprint">© RuneBlaze</span>
         <span>
           <a href="https://github.com/RuneBlaze">github</a>
           &nbsp;
