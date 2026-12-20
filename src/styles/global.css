@@ -27,6 +27,15 @@
   font-display: swap;
   src: url("/fonts/iosevka-etoile-bold.woff2") format("woff2");
 }
+/* Simplified Chinese: LXGW WenKai, subset to the characters the site uses
+   (scripts/subset-zh.py; licence in /fonts/LXGW-WenKai-OFL.txt) */
+@font-face {
+  font-family: "LXGW WenKai";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/lxgw-wenkai-zh.woff2") format("woff2");
+}
 
 /* ----- Palette --------------------------------------------------------- */
 :root {
@@ -357,12 +366,14 @@ html.dark .theme-toggle .icon-moon { display: inline; }
   font-family: "momochidori", "Hiragino Mincho ProN", "Yu Mincho",
                "Shippori Mincho", serif;
   font-style: normal;
+  text-autospace: normal;   /* 四分アキ-style gap between kana/kanji and Latin */
 }
-/* Simplified Chinese — defer to the platform: system-ui + the lang attribute
-   lets each OS pick its own zh-Hans UI face (PingFang, HarmonyOS Sans, …) */
+/* Simplified Chinese — Latin and digits stay in Iosevka, the hanzi are set
+   in LXGW WenKai; the system face only covers characters not yet baked */
 .post-content :lang(zh-Hans),
 .post-content :lang(zh-CN) {
-  font-family: system-ui, sans-serif;
+  font-family: "Iosevka Etoile", "LXGW WenKai", system-ui, sans-serif;
+  text-autospace: normal;   /* the ⅛-em gap between hanzi and Latin/digits */
   font-style: normal;
   letter-spacing: normal;
 }
