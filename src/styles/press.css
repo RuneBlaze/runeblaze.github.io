@@ -20,6 +20,10 @@
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: 0.38s; animation-timing-function: ease; }
 :root body { background-image: var(--paper-tex); background-size: 512px 512px; background-attachment: scroll; }
+/* the overscroll beyond the page (iOS rubber-band) shows the root's flat
+   colour: use the textured sheet's average tone so there is no seam */
+:root { background-color: #f4eee3; }
+:root.dark { background-color: #2e262b; }
 
 /* heavy type is struck into the sheet */
 :root .logo,
