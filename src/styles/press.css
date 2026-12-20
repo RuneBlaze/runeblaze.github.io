@@ -29,6 +29,10 @@
 :root .post-content h3,
 :root .post-content h5,
 :root .infobox-title { filter: var(--press); }
+/* iOS Safari drops an SVG filter on an inline box and paints nothing at all:
+   give the struck inline runs (short names, never wrapped) a box of their own */
+:root .post-content strong,
+:root .post-content b { display: inline-block; }
 /* nicknames in the log are a terminal's bold, not struck type */
 :root .post-content .irc b { filter: none; }
 /* link hover: the hairline under the word turns into a running stitch, left
