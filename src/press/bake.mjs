@@ -1,6 +1,6 @@
 // Bakes the procedural textures to image files so the browser never has to
 // generate noise at view time. Run:  node --experimental-strip-types src/press/bake.mjs
-// Needs Google Chrome and ImageMagick. Output: public/press/*.webp|png, public/favicon*
+// Needs Google Chrome and ImageMagick. Output: public/press/*.webp, public/favicon*
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
@@ -15,7 +15,6 @@ const jobs = [
   // name, background colour, tile svg, css size, device scale, format
   ['paper-light', '#faf6ec', o.paper('.5 .36 .22'), T, 2, 'webp'],
   ['paper-dark', '#2a2228', o.paper('1 .92 .8', 0.4, 0.55, true), T, 2, 'webp'],
-  ['noise', '#000', o.noiseTile(), 256, 1, 'png'],
 ];
 for (const [name, bg, tile, size, scale, fmt] of jobs) {
   const html = path.join(tmp, `${name}.html`), png = path.join(tmp, `${name}.png`);

@@ -19,10 +19,12 @@ export const vars =
 // The face of the type inks the floor of the impression; the walls stay bare
 // paper. Lit from the upper left, the near wall falls in shade and the far
 // wall catches light, and the sheet dishes very slightly round the word. The
-// ink is ragged at the edge and salty. Noise comes from one pre-baked tile
-// baked to a file.
-const N = '/press/noise.png'; // baked by src/press/bake.mjs
-const noise = `<feImage href="${N}" x="0" y="0" width="256" height="256" preserveAspectRatio="none" result="f0"/><feTile in="f0" result="fine"/>`;
+// ink is ragged at the edge and salty. The noise is generated in the filter
+// itself (it used to be a baked tile read through feImage, but
+// iOS Safari left some elements blank when the tile arrived after their
+// first paint, and never repainted them).
+const noise = `<feTurbulence type="fractalNoise" baseFrequency="1.25" numOctaves="2" seed="3" result="t"/>` +
+  `<feColorMatrix in="t" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0 1" result="fine"/>`;
 const inked = (rough: number, salt: number, dk: number, dc: number) =>
   `<feDisplacementMap in="SourceGraphic" in2="fine" scale="${rough}" xChannelSelector="R" yChannelSelector="G" result="rough"/>` +
   `<feColorMatrix in="fine" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4.5 0 0 0 ${salt}" result="salt"/>` +

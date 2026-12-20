@@ -101,16 +101,6 @@ export const moonSort = (ink: string) =>
       solid(12.6, 4.6, 1.5) + dot(14.3, 7.2, 0.6) + `</g>`,
   );
 
-/** one pre-baked tile of opaque RGB noise. The type filters read it through
-    feImage instead of each running its own feTurbulence, which is what made
-    repaints (and the theme switch) slow. */
-export const noiseTile = () =>
-  svg(
-    256, 256,
-    `<filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='1.25' numOctaves='2' seed='3' stitchTiles='stitch'/>` +
-      `<feColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0 1'/></filter><rect width='256' height='256' filter='url(#n)'/>`,
-  );
-
 /** specks of bare sheet, to lay over running text: where one lands on a
     letter the ink looks broken; on the sheet itself it is invisible. One small
     tile drawn once, instead of a filter per paragraph. */
