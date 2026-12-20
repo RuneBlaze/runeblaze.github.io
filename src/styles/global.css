@@ -71,6 +71,7 @@
 }
 
 html.dark {
+  color-scheme: dark;
   --bg:        #2a2228;   /* dark warm plum-brown */
   --paper-raised: #3a3037;
   --ink:       var(--lc-cream);
@@ -91,6 +92,10 @@ html.dark {
 *::after { box-sizing: border-box; }
 
 html {
+  /* the root carries the sheet's colour too: iOS paints the rubber-band
+     overscroll above and below the page in the root's background */
+  background-color: var(--bg);
+  color-scheme: light;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
