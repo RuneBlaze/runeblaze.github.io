@@ -1,0 +1,35 @@
+---
+layout: ../layouts/Base.astro
+title: press test
+---
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <filter id="t-plain" x="-4%" y="-30%" width="108%" height="160%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/><feFlood flood-color="#000" flood-opacity="0.26"/><feComposite in2="b" operator="in" result="dish"/>
+    <feMerge><feMergeNode in="dish"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="t-turb" x="-4%" y="-30%" width="108%" height="160%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" result="fine"/>
+    <feDisplacementMap in="SourceGraphic" in2="fine" scale="0.9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<style>{`
+  .pt p { margin: 0.5rem 0; }
+  .pt strong, .pt b { filter: none; display: inline; }
+`}</style>
+
+<div class="pt">
+
+Each row should read **ALPHA**-style bold after the number. Tell me which numbers show the bold word.
+
+<p>1. <strong style="filter:var(--press)">ALPHA</strong> inline, press filter</p>
+<p>2. <strong style="filter:var(--press);display:inline-block">BRAVO</strong> inline-block, press filter (what is live)</p>
+<p>3. <strong>CHARLIE</strong> no filter</p>
+<p>4. <strong style="filter:var(--press);display:inline-block;position:relative;z-index:2">DELTA</strong> press filter, lifted above the specks</p>
+<p>5. <strong style="filter:url(#t-plain);display:inline-block">ECHO</strong> filter with no noise image</p>
+<p>6. <strong style="filter:url(#t-turb);display:inline-block">FOXTROT</strong> noise from feTurbulence instead of the PNG</p>
+<p>7. <strong style="filter:var(--press-soft);display:inline-block">GOLF</strong> soft press (the menu's filter)</p>
+<p>8.</p><div style="filter:var(--press);font-weight:700;color:var(--ink)">HOTEL</div><p>block div, press filter</p>
+
+</div>
